@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fa1658f_8720b6f0",
+        "filename": "rules.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2017-03-18T03:29:35Z",
+      "side": 1,
+      "message": "time and uname build just fine.  They just conflicted with existing Fuchsia tools with those names.",
+      "revId": "ac928ae42baf1713acd09746fbca6268405e16a8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
