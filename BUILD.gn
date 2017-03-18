@@ -9,9 +9,9 @@ group("sbase") {
     ":basename",
     ":cal",
     ":cat",
-    ":chgrp",
-    ":chmod",
-    ":chown",
+    # ":chgrp",
+    # ":chmod",
+    # ":chown",
     # ":chroot",
     ":cksum",
     ":cmp",
@@ -30,27 +30,27 @@ group("sbase") {
     ":expr",
     ":false",
     ":find",
-    ":flock",
+    # ":flock",
     ":fold",
     # ":getconf",
     ":grep",
     ":head",
     ":hostname",
     ":join",
-    ":kill",
+    # ":kill",
     ":link",
-    ":ln",
-    ":logger",
-    ":logname",
+    # ":ln",
+    # ":logger",
+    # ":logname",
     ":ls",
     ":md5sum",
     ":mkdir",
-    ":mkfifo",
+    # ":mkfifo",
     ":mktemp",
     ":mv",
-    ":nice",
+    # ":nice",
     ":nl",
-    ":nohup",
+    # ":nohup",
     ":od",
     ":paste",
     ":pathchk",
@@ -58,13 +58,13 @@ group("sbase") {
     ":printf",
     ":pwd",
     ":readlink",
-    ":renice",
+    # ":renice",
     ":rev",
     ":rm",
     ":rmdir",
     ":sed",
     ":seq",
-    ":setsid",
+    # ":setsid",
     ":sha1sum",
     ":sha224sum",
     ":sha256sum",
@@ -135,9 +135,9 @@ template("sbase_util") {
 sbase_util("basename") {}
 sbase_util("cal") {}
 sbase_util("cat") {}
-sbase_util("chgrp") {}
-sbase_util("chmod") {}
-sbase_util("chown") {}
+# sbase_util("chgrp") {}
+# sbase_util("chmod") {}
+# sbase_util("chown") {}
 # sbase_util("chroot") {}
 sbase_util("cksum") {}
 sbase_util("cmp") {}
@@ -156,27 +156,27 @@ sbase_util("expand") {}
 sbase_util("expr") {}
 sbase_util("false") {}
 sbase_util("find") {}
-sbase_util("flock") {}
+# sbase_util("flock") {}
 sbase_util("fold") {}
 # sbase_util("getconf") {}
 sbase_util("grep") {}
 sbase_util("head") {}
 sbase_util("hostname") {}
 sbase_util("join") {}
-sbase_util("kill") {}
+# sbase_util("kill") {}
 sbase_util("link") {}
-sbase_util("ln") {}
-sbase_util("logger") {}
-sbase_util("logname") {}
+# sbase_util("ln") {}
+# sbase_util("logger") {}
+# sbase_util("logname") {}
 sbase_util("ls") {}
 sbase_util("md5sum") {}
 sbase_util("mkdir") {}
-sbase_util("mkfifo") {}
+# sbase_util("mkfifo") {}
 sbase_util("mktemp") {}
 sbase_util("mv") {}
-sbase_util("nice") {}
+# sbase_util("nice") {}
 sbase_util("nl") {}
-sbase_util("nohup") {}
+# sbase_util("nohup") {}
 sbase_util("od") {}
 sbase_util("paste") {}
 sbase_util("pathchk") {}
@@ -184,13 +184,13 @@ sbase_util("printenv") {}
 sbase_util("printf") {}
 sbase_util("pwd") {}
 sbase_util("readlink") {}
-sbase_util("renice") {}
+# sbase_util("renice") {}
 sbase_util("rev") {}
 sbase_util("rm") {}
 sbase_util("rmdir") {}
 sbase_util("sed") {}
 sbase_util("seq") {}
-sbase_util("setsid") {}
+# sbase_util("setsid") {}
 sbase_util("sha1sum") {}
 sbase_util("sha224sum") {}
 sbase_util("sha256sum") {}
