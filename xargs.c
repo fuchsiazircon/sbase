@@ -137,6 +137,36 @@ out:
 	return (eofstr && !strcmp(argb, eofstr)) ? NULL : argb;
 }
 
+#ifdef __Fuchsia__
+#include <launchpad/launchpad.h>
+#include <magenta/syscalls.h>
+
+static void
+launch_and_wait(const char* fn, char* const argv[])
+{
+	char **p;
+	size_t argc = 0;
+	for (p = cmd; *p; p++)
+		argc++;
+
+	launchpad_t* lp;
+	launchpad_create(0, fn, &lp);
+	int nofile = (launchpad_load_from_file(lp, fn) != NO_ERROR);
+	launchpad_set_args(lp, argc, (void*) argv);
+	launchpad_clone(lp, LP_CLONE_ALL);
+
+	mx_handle_t proc;
+	mx_status_t status = launchpad_go(lp, &proc, NULL);
+
+	if (status == NO_ERROR) {
+		mx_object_wait_one(proc, MX_PROCESS_TERMINATED, MX_TIME_INFINITE, NULL);
+	} else {
+		errno = nofile ? ENOENT : EIO;
+		weprintf("execvp %s:", *cmd);
+		_exit(126 + nofile);
+	}
+}
+#else
 static void
 waitchld(void)
 {
@@ -155,11 +185,11 @@ waitchld(void)
 	if (WIFSIGNALED(status))
 		exit(125);
 }
+#endif
 
 static void
 spawn(void)
 {
-	int savederrno;
 	int first = 1;
 	char **p;
 
@@ -173,16 +203,20 @@ spawn(void)
 		fputc('\n', stderr);
 	}
 
+#ifdef __Fuchsia__
+	launch_and_wait(*cmd, cmd);
+#else
 	switch (fork()) {
 	case -1:
 		eprintf("fork:");
 	case 0:
 		execvp(*cmd, cmd);
-		savederrno = errno;
+		int savederrno = errno;
 		weprintf("execvp %s:", *cmd);
 		_exit(126 + (savederrno == ENOENT));
 	}
 	waitchld();
+#endif
 }
 
 static void
