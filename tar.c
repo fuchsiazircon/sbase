@@ -16,6 +16,8 @@
 #include "util.h"
 
 #define BLKSIZ 512
+// COPY_CHUNK_SIZE must be a power of 2
+#define COPY_CHUNK_SIZE 8192
 
 enum Type {
 	REG       = '0',
@@ -236,11 +238,13 @@ archive(const char *path)
 	ewrite(tarfd, b, BLKSIZ);
 
 	if (fd != -1) {
-		while ((l = eread(fd, b, BLKSIZ)) > 0) {
-			if (l < BLKSIZ)
-				memset(b + l, 0, BLKSIZ - l);
-			ewrite(tarfd, b, BLKSIZ);
+		void* b = malloc(COPY_CHUNK_SIZE);
+		while ((l = eread(fd, b, COPY_CHUNK_SIZE)) > 0) {
+			if (l < COPY_CHUNK_SIZE)
+				memset(b + l, 0, COPY_CHUNK_SIZE - l);
+			ewrite(tarfd, b, COPY_CHUNK_SIZE);
 		}
+		free(b);
 		close(fd);
 	}
 
@@ -258,7 +262,7 @@ unarchive(char *fname, ssize_t l, char b[BLKSIZ])
 
 	if (!mflag && ((mtime = strtol(h->mtime, &p, 8)) < 0 || *p != '\0'))
 		eprintf("strtol %s: invalid number\n", h->mtime);
-	if (remove(fname) < 0 && errno != ENOENT)
+	if (remove(fname) < 0 && errno != ENOENT && errno != ENOTEMPTY)
 		weprintf("remove %s:", fname);
 
 	tmp = estrdup(fname);
@@ -319,10 +323,20 @@ unarchive(char *fname, ssize_t l, char b[BLKSIZ])
 		eprintf("strtol %s: invalid number\n", h->gid);
 
 	if (fd != -1) {
-		for (; l > 0; l -= BLKSIZ)
-			if (eread(tarfd, b, BLKSIZ) > 0)
-				ewrite(fd, b, MIN(l, BLKSIZ));
+		void* b = malloc(COPY_CHUNK_SIZE);
+		for (; l > 0; l -= COPY_CHUNK_SIZE) {
+			// Ceiling to the next BLKSIZ boundary
+			int readsize = (MIN(l, COPY_CHUNK_SIZE) + (BLKSIZ-1)) & ~(BLKSIZ-1);
+			if (eread(tarfd, b, readsize) != readsize) {
+				close(fd);
+				free(b);
+				remove(fname);
+				eprintf("unexpected end of file reading %s.\n", fname);
+			}
+			ewrite(fd, b, readsize);
+		}
 		close(fd);
+		free(b);
 	}
 
 	if (h->type == HARDLINK)
@@ -331,7 +345,7 @@ unarchive(char *fname, ssize_t l, char b[BLKSIZ])
 	times[0].tv_sec = times[1].tv_sec = mtime;
 	times[0].tv_nsec = times[1].tv_nsec = 0;
 	if (!mflag && utimensat(AT_FDCWD, fname, times, AT_SYMLINK_NOFOLLOW) < 0)
-		weprintf("utimensat %s:\n", fname);
+		weprintf("utimensat %s %d:\n", fname, errno);
 	if (h->type == SYMLINK) {
 		if (!getuid() && lchown(fname, uid, gid))
 			weprintf("lchown %s:\n", fname);
@@ -348,11 +362,11 @@ unarchive(char *fname, ssize_t l, char b[BLKSIZ])
 static void
 skipblk(ssize_t l)
 {
-	char b[BLKSIZ];
-
-	for (; l > 0; l -= BLKSIZ)
-		if (!eread(tarfd, b, BLKSIZ))
-			break;
+	// Ceiling to the next BLKSIZ boundary
+	int readsize = (l + (BLKSIZ-1)) & ~(BLKSIZ-1);
+	if (lseek(tarfd, readsize, SEEK_CUR) == -1) {
+		eprintf("unexpected end of file.\n");
+	}
 }
 
 static int
