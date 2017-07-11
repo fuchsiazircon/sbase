@@ -12,16 +12,18 @@
 static void
 usage(void)
 {
-	eprintf("usage: %s [-f] [-L | -P | -s] target [name]\n"
-	        "       %s [-f] [-L | -P | -s] target ... dir\n", argv0, argv0);
+	eprintf("usage: %s [-f] [-L | -P] target [name]\n"
+	        "       %s [-f] [-L | -P] target ... dir\n"
+	        "   (Note: Fuchsia does not have symlinks, and so no -s.)\n",
+	        argv0, argv0);
 }
 
 int
 main(int argc, char *argv[])
 {
 	char *targetdir = ".", *target = NULL;
-	int ret = 0, sflag = 0, fflag = 0, dirfd = AT_FDCWD,
-	    hastarget = 0, flags = AT_SYMLINK_FOLLOW;
+	int ret = 0, fflag = 0, dirfd = AT_FDCWD,
+	    hastarget = 0;
 	struct stat st, tst;
 
 	ARGBEGIN {
@@ -29,14 +31,14 @@ main(int argc, char *argv[])
 		fflag = 1;
 		break;
 	case 'L':
-		flags |= AT_SYMLINK_FOLLOW;
-		break;
-	case 'P':
-		flags &= ~AT_SYMLINK_FOLLOW;
+		// Fuchsia doesn't have symlinks, so "following
+		// symlinks" requires nothing special.
 		break;
 	case 's':
-		sflag = 1;
-		break;
+	case 'P':
+		// Fuchsia doesn't have symlinks, and so can't
+		// meaningfully make hard links to symlinks.  do
+		// anything special for `ln -p`.
 	default:
 		usage();
 	} ARGEND
@@ -65,35 +67,33 @@ main(int argc, char *argv[])
 		if (!hastarget)
 			target = basename(*argv);
 
-		if (!sflag) {
-			if (stat(*argv, &st) < 0) {
-				weprintf("stat %s:", *argv);
+		if (stat(*argv, &st) < 0) {
+			weprintf("stat %s:", *argv);
+			ret = 1;
+			continue;
+		} else if (fstatat(dirfd, target, &tst, AT_SYMLINK_NOFOLLOW) < 0) {
+			if (errno != ENOENT) {
+				weprintf("fstatat %s %s:", targetdir, target);
 				ret = 1;
 				continue;
-			} else if (fstatat(dirfd, target, &tst, AT_SYMLINK_NOFOLLOW) < 0) {
-				if (errno != ENOENT) {
-					weprintf("fstatat %s %s:", targetdir, target);
-					ret = 1;
-					continue;
-				}
-			} else if (st.st_dev == tst.st_dev && st.st_ino == tst.st_ino) {
-				if (!fflag) {
-					weprintf("%s and %s/%s are the same file\n",
-							*argv, targetdir, target);
-					ret = 1;
-				}
-				continue;
 			}
+		} else if (st.st_dev == tst.st_dev && st.st_ino == tst.st_ino) {
+			if (!fflag) {
+				weprintf("%s and %s/%s are the same file\n",
+						*argv, targetdir, target);
+				ret = 1;
+			}
+			continue;
 		}
+	}
 
 		if (fflag && unlinkat(dirfd, target, 0) < 0 && errno != ENOENT) {
 			weprintf("unlinkat %s %s:", targetdir, target);
 			ret = 1;
 			continue;
 		}
-		if ((sflag ? symlinkat(*argv, dirfd, target) :
-		             linkat(AT_FDCWD, *argv, dirfd, target, flags)) < 0) {
-			weprintf("%s %s <- %s/%s:", sflag ? "symlinkat" : "linkat",
+		if ((linkat(AT_FDCWD, *argv, dirfd, target, 0)) < 0) {
+			weprintf("%s %s <- %s/%s:", sflag ? "linkat",
 			         *argv, targetdir, target);
 			ret = 1;
 		}

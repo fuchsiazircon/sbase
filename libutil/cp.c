@@ -155,7 +155,7 @@ cp(const char *s1, const char *s2, int depth)
 		/* atime and mtime */
 		times[0] = st.st_atim;
 		times[1] = st.st_mtim;
-		if (utimensat(AT_FDCWD, s2, times, AT_SYMLINK_NOFOLLOW) < 0) {
+		if (utimensat(AT_FDCWD, s2, times, 0) < 0) {
 			weprintf("utimensat %s:", s2);
 			cp_status = 1;
 		}
