@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb5d57e1_9a88ffdf",
+        "filename": "tar.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2017-07-11T01:51:28Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem too big to stack allocate, to me.\n\nAlso, can this please have a non-shadowing name? chunk_buf or something.",
+      "range": {
+        "startLine": 241,
+        "startChar": 2,
+        "endLine": 241,
+        "endChar": 36
+      },
+      "revId": "f2092b2823c9d7a25361ed171105579931b7671b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
