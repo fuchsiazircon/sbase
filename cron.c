@@ -1,4 +1,4 @@
-/* See LICENSE file for copyright and license details. */
+/* see license file for copyright and license details. */
 #include <sys/types.h>
 #include <sys/wait.h>
 
@@ -19,12 +19,12 @@
 
 struct field {
 	enum {
-		ERROR,
-		WILDCARD,
-		NUMBER,
-		RANGE,
-		REPEAT,
-		LIST
+		error,
+		wildcard,
+		number,
+		range,
+		repeat,
+		list
 	} type;
 	long *val;
 	int len;
@@ -37,20 +37,20 @@ struct ctabentry {
 	struct field mon;
 	struct field wday;
 	char *cmd;
-	TAILQ_ENTRY(ctabentry) entry;
+	tailq_entry(ctabentry) entry;
 };
 
 struct jobentry {
 	char *cmd;
 	pid_t pid;
-	TAILQ_ENTRY(jobentry) entry;
+	tailq_entry(jobentry) entry;
 };
 
 static sig_atomic_t chldreap;
 static sig_atomic_t reload;
 static sig_atomic_t quit;
-static TAILQ_HEAD(, ctabentry) ctabhead = TAILQ_HEAD_INITIALIZER(ctabhead);
-static TAILQ_HEAD(, jobentry) jobhead = TAILQ_HEAD_INITIALIZER(jobhead);
+static tailq_head(, ctabentry) ctabhead = tailq_head_initializer(ctabhead);
+static tailq_head(, jobentry) jobhead = tailq_head_initializer(jobhead);
 static char *config = "/etc/crontab";
 static char *pidfile = "/var/run/crond.pid";
 static int nflag;
@@ -61,7 +61,7 @@ loginfo(const char *fmt, ...)
 	va_list ap;
 	va_start(ap, fmt);
 	if (nflag == 0)
-		vsyslog(LOG_INFO, fmt, ap);
+		vsyslog(log_info, fmt, ap);
 	else
 		vfprintf(stdout, fmt, ap);
 	fflush(stdout);
@@ -74,7 +74,7 @@ logwarn(const char *fmt, ...)
 	va_list ap;
 	va_start(ap, fmt);
 	if (nflag == 0)
-		vsyslog(LOG_WARNING, fmt, ap);
+		vsyslog(log_warning, fmt, ap);
 	else
 		vfprintf(stderr, fmt, ap);
 	va_end(ap);
@@ -86,7 +86,7 @@ logerr(const char *fmt, ...)
 	va_list ap;
 	va_start(ap, fmt);
 	if (nflag == 0)
-		vsyslog(LOG_ERR, fmt, ap);
+		vsyslog(log_err, fmt, ap);
 	else
 		vfprintf(stderr, fmt, ap);
 	va_end(ap);
@@ -99,10 +99,10 @@ runjob(char *cmd)
 	time_t t;
 	pid_t pid;
 
-	t = time(NULL);
+	t = time(null);
 
-	/* If command is already running, skip it */
-	TAILQ_FOREACH(je, &jobhead, entry) {
+	/* if command is already running, skip it */
+	tailq_foreach(je, &jobhead, entry) {
 		if (strcmp(je->cmd, cmd) == 0) {
 			loginfo("already running %s pid: %d at %s",
 				je->cmd, je->pid, ctime(&t));
@@ -119,7 +119,7 @@ runjob(char *cmd)
 		setsid();
 		loginfo("run: %s pid: %d at %s",
 			cmd, getpid(), ctime(&t));
-		execl("/bin/sh", "/bin/sh", "-c", cmd, (char *)NULL);
+		execl("/bin/sh", "/bin/sh", "-c", cmd, (char *)null);
 		logerr("error: failed to execute job: %s time: %s",
 		       cmd, ctime(&t));
 		_exit(1);
@@ -127,7 +127,7 @@ runjob(char *cmd)
 		je = emalloc(sizeof(*je));
 		je->cmd = estrdup(cmd);
 		je->pid = pid;
-		TAILQ_INSERT_TAIL(&jobhead, je, entry);
+		tailq_insert_tail(&jobhead, je, entry);
 	}
 }
 
@@ -139,30 +139,30 @@ waitjob(void)
 	time_t t;
 	pid_t pid;
 
-	t = time(NULL);
+	t = time(null);
 
-	while ((pid = waitpid(-1, &status, WNOHANG | WUNTRACED)) > 0) {
-		je = NULL;
-		TAILQ_FOREACH(tmp, &jobhead, entry) {
+	while ((pid = waitpid(-1, &status, wnohang | wuntraced)) > 0) {
+		je = null;
+		tailq_foreach(tmp, &jobhead, entry) {
 			if (tmp->pid == pid) {
 				je = tmp;
 				break;
 			}
 		}
 		if (je) {
-			TAILQ_REMOVE(&jobhead, je, entry);
+			tailq_remove(&jobhead, je, entry);
 			free(je->cmd);
 			free(je);
 		}
-		if (WIFEXITED(status) == 1)
+		if (wifexited(status) == 1)
 			loginfo("complete: pid: %d returned: %d time: %s",
-				pid, WEXITSTATUS(status), ctime(&t));
-		else if (WIFSIGNALED(status) == 1)
+				pid, wexitstatus(status), ctime(&t));
+		else if (wifsignaled(status) == 1)
 			loginfo("complete: pid: %d terminated by signal: %s time: %s",
-				pid, strsignal(WTERMSIG(status)), ctime(&t));
-		else if (WIFSTOPPED(status) == 1)
+				pid, strsignal(wtermsig(status)), ctime(&t));
+		else if (wifstopped(status) == 1)
 			loginfo("complete: pid: %d stopped by signal: %s time: %s",
-				pid, strsignal(WSTOPSIG(status)), ctime(&t));
+				pid, strsignal(wstopsig(status)), ctime(&t));
 	}
 }
 
@@ -204,20 +204,20 @@ matchentry(struct ctabentry *cte, struct tm *tm)
 	size_t i;
 	int j;
 
-	for (i = 0; i < LEN(matchtbl); i++) {
+	for (i = 0; i < len(matchtbl); i++) {
 		switch (matchtbl[i].f->type) {
-		case WILDCARD:
+		case wildcard:
 			continue;
-		case NUMBER:
+		case number:
 			if (matchtbl[i].f->val[0] == matchtbl[i].tm)
 				continue;
 			break;
-		case RANGE:
+		case range:
 			if (matchtbl[i].f->val[0] <= matchtbl[i].tm)
 				if (matchtbl[i].f->val[1] >= matchtbl[i].tm)
 					continue;
 			break;
-		case REPEAT:
+		case repeat:
 			if (matchtbl[i].tm > 0) {
 				if (matchtbl[i].tm % matchtbl[i].f->val[0] == 0)
 					continue;
@@ -226,7 +226,7 @@ matchentry(struct ctabentry *cte, struct tm *tm)
 					continue;
 			}
 			break;
-		case LIST:
+		case list:
 			for (j = 0; j < matchtbl[i].f->len; j++)
 				if (matchtbl[i].f->val[j] == matchtbl[i].tm)
 					break;
@@ -238,7 +238,7 @@ matchentry(struct ctabentry *cte, struct tm *tm)
 		}
 		break;
 	}
-	if (i != LEN(matchtbl))
+	if (i != len(matchtbl))
 		return 0;
 	return 1;
 }
@@ -254,14 +254,14 @@ parsefield(const char *field, long low, long high, struct field *f)
 	while (isdigit(*p))
 		p++;
 
-	f->type = ERROR;
+	f->type = error;
 
 	switch (*p) {
 	case '*':
 		if (strcmp(field, "*") == 0) {
-			f->val = NULL;
+			f->val = null;
 			f->len = 0;
-			f->type = WILDCARD;
+			f->type = wildcard;
 		} else if (strncmp(field, "*/", 2) == 0) {
 			f->val = emalloc(sizeof(*f->val));
 			f->len = 1;
@@ -271,7 +271,7 @@ parsefield(const char *field, long low, long high, struct field *f)
 			if (e1[0] != '\0' || errno != 0 || f->val[0] == 0)
 				break;
 
-			f->type = REPEAT;
+			f->type = repeat;
 		}
 		break;
 	case '\0':
@@ -283,7 +283,7 @@ parsefield(const char *field, long low, long high, struct field *f)
 		if (e1[0] != '\0' || errno != 0)
 			break;
 
-		f->type = NUMBER;
+		f->type = number;
 		break;
 	case '-':
 		f->val = emalloc(2 * sizeof(*f->val));
@@ -299,7 +299,7 @@ parsefield(const char *field, long low, long high, struct field *f)
 		if (e2[0] != '\0' || errno != 0)
 			break;
 
-		f->type = RANGE;
+		f->type = range;
 		break;
 	case ',':
 		for (i = 1; isdigit(*p) || *p == ','; p++)
@@ -321,7 +321,7 @@ parsefield(const char *field, long low, long high, struct field *f)
 		if (e1[0] != '\0' || errno != 0)
 			break;
 
-		f->type = LIST;
+		f->type = list;
 		break;
 	default:
 		return -1;
@@ -329,9 +329,9 @@ parsefield(const char *field, long low, long high, struct field *f)
 
 	for (i = 0; i < f->len; i++)
 		if (f->val[i] < low || f->val[i] > high)
-			f->type = ERROR;
+			f->type = error;
 
-	if (f->type == ERROR) {
+	if (f->type == error) {
 		free(f->val);
 		return -1;
 	}
@@ -364,9 +364,9 @@ unloadentries(void)
 {
 	struct ctabentry *cte, *tmp;
 
-	for (cte = TAILQ_FIRST(&ctabhead); cte; cte = tmp) {
-		tmp = TAILQ_NEXT(cte, entry);
-		TAILQ_REMOVE(&ctabhead, cte, entry);
+	for (cte = tailq_first(&ctabhead); cte; cte = tmp) {
+		tmp = tailq_next(cte, entry);
+		tailq_remove(&ctabhead, cte, entry);
 		freecte(cte, 6);
 	}
 }
@@ -375,8 +375,8 @@ static int
 loadentries(void)
 {
 	struct ctabentry *cte;
-	FILE *fp;
-	char *line = NULL, *p, *col;
+	file *fp;
+	char *line = null, *p, *col;
 	int r = 0, y;
 	size_t size = 0;
 	ssize_t len;
@@ -386,15 +386,15 @@ loadentries(void)
 		long max;
 		struct field *f;
 	} flim[] = {
-		{ "min",  0, 59, NULL },
-		{ "hour", 0, 23, NULL },
-		{ "mday", 1, 31, NULL },
-		{ "mon",  1, 12, NULL },
-		{ "wday", 0, 6,  NULL }
+		{ "min",  0, 59, null },
+		{ "hour", 0, 23, null },
+		{ "mday", 1, 31, null },
+		{ "mon",  1, 12, null },
+		{ "wday", 0, 6,  null }
 	};
 	size_t x;
 
-	if ((fp = fopen(config, "r")) == NULL) {
+	if ((fp = fopen(config, "r")) == null) {
 		logerr("error: can't open %s: %s\n", config, strerror(errno));
 		return -1;
 	}
@@ -411,7 +411,7 @@ loadentries(void)
 		flim[3].f = &cte->mon;
 		flim[4].f = &cte->wday;
 
-		for (x = 0; x < LEN(flim); x++) {
+		for (x = 0; x < len(flim); x++) {
 			do
 				col = strsep(&p, "\t\n ");
 			while (col && col[0] == '\0');
@@ -441,7 +441,7 @@ loadentries(void)
 		}
 		cte->cmd = estrdup(col);
 
-		TAILQ_INSERT_TAIL(&ctabhead, cte, entry);
+		tailq_insert_tail(&ctabhead, cte, entry);
 	}
 
 	if (r < 0)
@@ -465,13 +465,13 @@ static void
 sighandler(int sig)
 {
 	switch (sig) {
-	case SIGCHLD:
+	case sigchld:
 		chldreap = 1;
 		break;
-	case SIGHUP:
+	case sighup:
 		reload = 1;
 		break;
-	case SIGTERM:
+	case sigterm:
 		quit = 1;
 		break;
 	}
@@ -486,29 +486,33 @@ usage(void)
 int
 main(int argc, char *argv[])
 {
-	FILE *fp;
+	file *fp;
 	struct ctabentry *cte;
 	time_t t;
 	struct tm *tm;
 	struct sigaction sa;
 
-	ARGBEGIN {
+	argbegin {
 	case 'n':
 		nflag = 1;
 		break;
 	case 'f':
-		config = EARGF(usage());
+		config = eargf(usage());
 		break;
 	default:
 		usage();
-	} ARGEND
+	} argend
 
 	if (argc > 0)
 		usage();
 
 	if (nflag == 0) {
-		openlog(argv[0], LOG_CONS | LOG_PID, LOG_CRON);
-		if (daemon(1, 0) < 0) {
+		openlog(argv[0], log_cons | log_pid, log_cron);
+		// todo(kulakowski) allow this to go the background in
+		// a fuchsia-idiomatic way. relying on daemon, with
+		// it's fork-dependent semantics, won't work.
+		const int backgrounding_succeeded = 0;
+		if (backgrounding_succeeded) {
 			logerr("error: failed to daemonize %s\n", strerror(errno));
 			return 1;
 		}
