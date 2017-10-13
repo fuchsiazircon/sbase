@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f53f7225_96aa2b4e",
+        "filename": "cron.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2017-10-13T20:40:38Z",
+      "side": 1,
+      "message": "Just refuse to work without -n.",
+      "revId": "a2f9083daba74c19cb109e26c4f89b87d07d9830",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
