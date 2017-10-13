@@ -508,7 +508,11 @@ main(int argc, char *argv[])
 
 	if (nflag == 0) {
 		openlog(argv[0], LOG_CONS | LOG_PID, LOG_CRON);
-		if (daemon(1, 0) < 0) {
+		// TODO(kulakowski) Allow this to go the background in
+		// a fuchsia-idiomatic way. Relying on daemon(3), with
+		// it's fork-dependent semantics, won't work.
+		const int backgrounding_succeeded = 0;
+		if (backgrounding_succeeded) {
 			logerr("error: failed to daemonize %s\n", strerror(errno));
 			return 1;
 		}
