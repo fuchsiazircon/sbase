@@ -48,7 +48,5 @@ static_library("libutil") {
     "unescape.c",
   ]
 
-  configs += [
-    ":libutil_config",
-  ]
+  configs += [ ":libutil_config" ]
 }
