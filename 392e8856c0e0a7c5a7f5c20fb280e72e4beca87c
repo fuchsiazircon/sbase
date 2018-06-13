@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14ad3fc5_dda38288",
+        "filename": "rules.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5020
+      },
+      "writtenOn": "2018-06-13T17:18:30Z",
+      "side": 1,
+      "message": "I had forgotten about this bit of build twistiness!",
+      "revId": "392e8856c0e0a7c5a7f5c20fb280e72e4beca87c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
