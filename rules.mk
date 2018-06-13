@@ -131,6 +131,6 @@ endef
 
 $(foreach pgm,$(SBASE_PROGRAMS),$(call make-sbase-program,$(pgm)))
 
-THIRD_PARTY_SBASE_LIBS := system/ulib/launchpad system/ulib/zircon system/ulib/fdio system/ulib/c
+THIRD_PARTY_SBASE_LIBS := system/ulib/zircon system/ulib/fdio system/ulib/c
 
 $(call make-sbase-program,xargs)

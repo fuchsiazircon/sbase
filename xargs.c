@@ -137,29 +137,19 @@ out:
 }
 
 #ifdef __Fuchsia__
-#include <launchpad/launchpad.h>
+#include <lib/fdio/spawn.h>
 #include <zircon/syscalls.h>
 
 static void
-launch_and_wait(const char* fn, char* const argv[])
+launch_and_wait(void)
 {
-	char **p;
-	size_t argc = 0;
-	for (p = cmd; *p; p++)
-		argc++;
-
-	launchpad_t* lp;
-	launchpad_create(0, fn, &lp);
-	int nofile = (launchpad_load_from_file(lp, fn) != ZX_OK);
-	launchpad_set_args(lp, argc, (void*) argv);
-	launchpad_clone(lp, LP_CLONE_ALL);
-
 	zx_handle_t proc;
-	zx_status_t status = launchpad_go(lp, &proc, NULL);
+	zx_status_t status = fdio_spawn(0, FDIO_SPAWN_CLONE_ALL, *cmd, cmd, &proc);
 
 	if (status == ZX_OK) {
 		zx_object_wait_one(proc, ZX_PROCESS_TERMINATED, ZX_TIME_INFINITE, NULL);
 	} else {
+		int nofile = status == ZX_ERR_IO;
 		errno = nofile ? ENOENT : EIO;
 		weprintf("execvp %s:", *cmd);
 		_exit(126 + nofile);
@@ -203,7 +193,7 @@ spawn(void)
 	}
 
 #ifdef __Fuchsia__
-	launch_and_wait(*cmd, cmd);
+	launch_and_wait();
 #else
 	switch (fork()) {
 	case -1:
