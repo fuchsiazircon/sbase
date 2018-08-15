@@ -109,7 +109,7 @@ group("all") {
     ":uuencode",
     ":wc",
     ":which",
-    ":whoami",
+    # ":whoami",
     ":xargs",
     ":xinstall",
     ":yes",
@@ -319,8 +319,8 @@ sbase_util("wc") {
 }
 sbase_util("which") {
 }
-sbase_util("whoami") {
-}
+# sbase_util("whoami") {
+# }
 sbase_util("xinstall") {
 }
 sbase_util("yes") {
@@ -644,10 +644,6 @@ package("sbase") {
 
     {
       name = "which"
-    },
-
-    {
-      name = "whoami"
     },
 
     {
