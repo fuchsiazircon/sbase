@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb84081a_9fee6b69",
+        "filename": "find.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2020-01-15T22:46:11Z",
+      "side": 1,
+      "message": "i think it\u0027d be clearer to do this a few lines above, immediately after the branches that increment \u0027out\u0027 since this statement isn\u0027t related to the block comment",
+      "revId": "d62ec8d23cf0df6ae9a87cf1887fb1b713954885",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269",
+      "unresolved": true
+    }
+  ]
+}
