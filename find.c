@@ -881,6 +881,7 @@ parse(int argc, char **argv)
 	 * and right pointers, pushing operator node back onto stack
 	 * could probably just do this during shunting-yard, but this is simpler
 	 * code IMO */
+	stack = ereallocarray(stack, argc + gflags.print, sizeof(*stack));
 	for (tok = rpn, top = stack; tok->type != END; tok++) {
 		if (tok->type == PRIM) {
 			*top++ = tok;
