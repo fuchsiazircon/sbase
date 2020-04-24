@@ -24,6 +24,35 @@ import("//build/package.gni")
 # "time",
 # "uname",
 
+# The common binaries are the ones included in many product builds by
+# default.
+common_binaries = [
+  "basename",
+  "cat",
+  "cmp",
+  "cut",
+  "date",
+  "dirname",
+  "du",
+  "env",
+  "expr",
+  "find",
+  "grep",
+  "head",
+  "hostname",
+  "printf",
+  "seq",
+  "sleep",
+  "sort",
+  "tail",
+  "tee",
+  "touch",
+  "tr",
+  "uniq",
+  "wc",
+  "which",
+]
+
 sbase_binaries = [
   "basename",
   "cal",
@@ -143,5 +172,19 @@ foreach(bin, sbase_binaries) {
         shell = true
       },
     ]
+  }
+}
+
+group("sbase") {
+  deps = []
+  foreach(pkg, sbase_binaries) {
+    deps += [ ":" + pkg ]
+  }
+}
+
+group("common") {
+  deps = []
+  foreach(pkg, common_binaries) {
+    deps += [ ":" + pkg ]
   }
 }
