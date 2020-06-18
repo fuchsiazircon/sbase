@@ -126,7 +126,7 @@ foreach(bin, sbase_binaries) {
     deps = [
       "libutf",
       "libutil",
-      "//zircon/public/lib/fdio",
+      "//sdk/lib/fdio",
     ]
 
     configs += [ ":sbase_config" ]
