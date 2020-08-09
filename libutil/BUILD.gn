@@ -49,4 +49,5 @@ static_library("libutil") {
   ]
 
   configs += [ ":libutil_config" ]
+  configs += [ "//build/config:Wno-conversion" ]
 }

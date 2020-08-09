@@ -25,4 +25,5 @@ static_library("libutf") {
     "utf.c",
     "utftorunestr.c",
   ]
+  configs += [ "//build/config:Wno-conversion" ]
 }
