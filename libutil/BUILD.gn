@@ -6,6 +6,7 @@ config("libutil_config") {
   cflags = [
     "-Wno-sign-compare",
     "-Wno-constant-conversion",
+    "-Wno-conversion",
   ]
 }
 

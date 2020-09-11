@@ -25,4 +25,6 @@ static_library("libutf") {
     "utf.c",
     "utftorunestr.c",
   ]
+
+  cflags = [ "-Wno-conversion" ]
 }
