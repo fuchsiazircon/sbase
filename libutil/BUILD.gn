@@ -3,9 +3,11 @@
 # found in the LICENSE file.
 
 config("libutil_config") {
+  # Suppress warnings in upstream code that are triggered by Fuchsia compilation flags.
   cflags = [
     "-Wno-sign-compare",
     "-Wno-constant-conversion",
+    "-Wno-conversion",
   ]
 }
 

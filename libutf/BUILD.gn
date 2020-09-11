@@ -25,4 +25,7 @@ static_library("libutf") {
     "utf.c",
     "utftorunestr.c",
   ]
+
+  # Suppress warnings in upstream code that are triggered by Fuchsia compilation flags.
+  cflags = [ "-Wno-conversion" ]
 }
