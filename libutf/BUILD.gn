@@ -2,6 +2,11 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+config("no-warnings") {
+  # Suppress warnings in upstream code that are triggered by Fuchsia compilation flags.
+  cflags = [ "-Wno-conversion" ]
+}
+
 static_library("libutf") {
   sources = [
     "fgetrune.c",
@@ -25,7 +30,5 @@ static_library("libutf") {
     "utf.c",
     "utftorunestr.c",
   ]
-
-  # Suppress warnings in upstream code that are triggered by Fuchsia compilation flags.
-  cflags = [ "-Wno-conversion" ]
+  public_configs = [ ":no-warnings" ]
 }
