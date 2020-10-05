@@ -146,25 +146,20 @@ foreach(bin, sbase_binaries) {
   executable(bin + "_bin") {
     output_name = bin
 
-    sources = [
-      "$bin.c",
-    ]
-
-    libs = [ "zircon" ]
+    sources = [ "$bin.c" ]
 
     deps = [
       "libutf",
       "libutil",
       "//sdk/lib/fdio",
+      "//src/zircon/lib/zircon",
     ]
 
     configs += [ ":sbase_config" ]
   }
 
   package(bin) {
-    deps = [
-      ":${bin}_bin",
-    ]
+    deps = [ ":${bin}_bin" ]
 
     binaries = [
       {
