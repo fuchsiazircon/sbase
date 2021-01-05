@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c15a06c0_132cdd8b",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 45804
+      },
+      "writtenOn": "2021-01-05T13:27:31Z",
+      "side": 0,
+      "message": "This isn\u0027t used anywhere? 👍",
+      "range": {
+        "startLine": 180,
+        "startChar": 7,
+        "endLine": 180,
+        "endChar": 13
+      },
+      "revId": "ee9c1513c05854d19ce34bc3d8ed6482abf56cae",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
