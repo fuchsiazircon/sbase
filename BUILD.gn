@@ -2,7 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-import("//build/package.gni")
+import("//src/sys/build/components.gni")
 
 # The following binaries are disabled:
 # "chgrp",
@@ -158,15 +158,8 @@ foreach(bin, sbase_binaries) {
     configs += [ ":sbase_config" ]
   }
 
-  package(bin) {
+  fuchsia_shell_package(bin) {
     deps = [ ":${bin}_bin" ]
-
-    binaries = [
-      {
-        name = bin
-        shell = true
-      },
-    ]
   }
 }
 
