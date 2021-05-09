@@ -106,9 +106,10 @@ binaries = [
 
 config("sbase_config") {
   cflags = [
+    "-Wno-implicit-fallthrough",
+    "-Wno-missing-field-initializers",
     "-Wno-sign-compare",
     "-Wno-sometimes-uninitialized",
-    "-Wno-missing-field-initializers",
     "-Wno-tautological-constant-out-of-range-compare",
   ]
 }
