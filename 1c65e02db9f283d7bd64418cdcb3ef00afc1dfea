@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17e3b5a3_34205808",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 48504
+      },
+      "writtenOn": "2021-06-15T14:15:45Z",
+      "side": 1,
+      "message": "Hi folks, does this OWNERs look good to you?",
+      "revId": "1c65e02db9f283d7bd64418cdcb3ef00afc1dfea",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
