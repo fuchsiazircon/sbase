@@ -9,6 +9,7 @@ config("libutil_config") {
     "-Wno-conversion",
     "-Wno-implicit-fallthrough",
     "-Wno-sign-compare",
+    "-Wno-write-strings",
   ]
 }
 
