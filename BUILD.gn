@@ -111,6 +111,7 @@ config("sbase_config") {
     "-Wno-sign-compare",
     "-Wno-sometimes-uninitialized",
     "-Wno-tautological-constant-out-of-range-compare",
+    "-Wno-write-strings",
   ]
 }
 
