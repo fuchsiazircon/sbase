@@ -110,6 +110,7 @@ config("sbase_config") {
     "-Wno-missing-field-initializers",
     "-Wno-sign-compare",
     "-Wno-sometimes-uninitialized",
+    "-Wno-strict-prototypes",
     "-Wno-tautological-constant-out-of-range-compare",
     "-Wno-write-strings",
   ]
