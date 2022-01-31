@@ -23,6 +23,7 @@ import("//build/components.gni")
 # "setsid",
 # "time",
 # "uname",
+# "whoami",
 
 binaries = [
   "basename",
@@ -98,7 +99,6 @@ binaries = [
   "uuencode",
   "wc",
   "which",
-  "whoami",
   "xargs",
   "xinstall",
   "yes",
