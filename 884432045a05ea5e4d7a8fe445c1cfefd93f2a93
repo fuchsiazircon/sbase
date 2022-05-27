@@ -16,6 +16,23 @@
       "message": "This ties into `ffx component explore` work. By grouping all the sbase binaries here, we can collectively include them in the dash package.",
       "revId": "884432045a05ea5e4d7a8fe445c1cfefd93f2a93",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "675a44b1_63b7ecf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 24521
+      },
+      "writtenOn": "2022-05-27T20:57:23Z",
+      "side": 1,
+      "message": "Good idea.",
+      "revId": "884432045a05ea5e4d7a8fe445c1cfefd93f2a93",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
