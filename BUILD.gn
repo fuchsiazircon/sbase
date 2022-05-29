@@ -136,3 +136,10 @@ foreach(bin, binaries) {
     deps = [ ":${bin}_bin" ]
   }
 }
+
+group("sbase") {
+  deps = []
+  foreach(bin, binaries) {
+    deps += [ ":$bin" ]
+  }
+}
