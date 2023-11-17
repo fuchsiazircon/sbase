@@ -41,24 +41,12 @@ foreach(bin, sbase_binaries) {
     configs += [ ":sbase_config" ]
   }
 
-  fuchsia_package("${bin}_pkg") {
-    package_name = bin
-    deps = [ ":${bin}_bin" ]
-  }
-
-  fuchsia_shell_package(bin) {
+  fuchsia_package(bin) {
     deps = [ ":${bin}_bin" ]
   }
 }
 
 group("sbase-pkgs") {
-  deps = []
-  foreach(bin, sbase_binaries) {
-    deps += [ ":${bin}_pkg" ]
-  }
-}
-
-group("sbase") {
   deps = []
   foreach(bin, sbase_binaries) {
     deps += [ ":$bin" ]
