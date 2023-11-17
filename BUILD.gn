@@ -3,111 +3,12 @@
 # found in the LICENSE file.
 
 import("//build/components.gni")
-
-# The following binaries are disabled:
-# "chgrp",
-# "chmod",
-# "chown",
-# "chroot",
-# "cron",
-# "flock",
-# "getconf",
-# "kill",
-# "ln",
-# "logger",
-# "logname",
-# "mkfifo",
-# "nice",
-# "nohup",
-# "renice",
-# "setsid",
-# "time",
-# "uname",
-# "whoami",
-
-binaries = [
-  "basename",
-  "cal",
-  "cat",
-  "cksum",
-  "cmp",
-  "cols",
-  "comm",
-  "cp",
-  "cut",
-  "date",
-  "dirname",
-  "du",
-  "echo",
-  "ed",
-  "env",
-  "expand",
-  "expr",
-  "false",
-  "find",
-  "fold",
-  "grep",
-  "head",
-  "hostname",
-  "join",
-  "link",
-  "ls",
-  "md5sum",
-  "mkdir",
-  "mktemp",
-  "mv",
-  "nl",
-  "od",
-  "paste",
-  "pathchk",
-  "printenv",
-  "printf",
-  "pwd",
-  "readlink",
-  "rev",
-  "rm",
-  "rmdir",
-  "sed",
-  "seq",
-  "sha1sum",
-  "sha224sum",
-  "sha256sum",
-  "sha384sum",
-  "sha512-224sum",
-  "sha512-256sum",
-  "sha512sum",
-  "sleep",
-  "sort",
-  "split",
-  "sponge",
-  "strings",
-  "sync",
-  "tail",
-  "tar",
-  "tee",
-  "test",
-  "tftp",
-  "touch",
-  "tr",
-  "true",
-  "tsort",
-  "tty",
-  "unexpand",
-  "uniq",
-  "unlink",
-  "uudecode",
-  "uuencode",
-  "wc",
-  "which",
-  "xargs",
-  "xinstall",
-  "yes",
-]
+import("binaries.gni")
 
 group("bins") {
   deps = []
 
-  foreach(bin, binaries) {
+  foreach(bin, sbase_binaries) {
     deps += [ ":${bin}_bin" ]
   }
 }
@@ -152,14 +53,14 @@ foreach(bin, binaries) {
 
 group("sbase-pkgs") {
   deps = []
-  foreach(bin, binaries) {
+  foreach(bin, sbase_binaries) {
     deps += [ ":${bin}_pkg" ]
   }
 }
 
 group("sbase") {
   deps = []
-  foreach(bin, binaries) {
+  foreach(bin, sbase_binaries) {
     deps += [ ":$bin" ]
   }
 }
