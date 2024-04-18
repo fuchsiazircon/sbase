@@ -6,8 +6,11 @@ import("//build/components.gni")
 import("binaries.gni")
 
 group("bins") {
-  deps = []
+  # This group exists to provide shell command binaries for includes in the
+  # debug-dash-launcher package.
+  visibility = [ "//src/sys/tools/debug-dash-launcher:*" ]
 
+  deps = []
   foreach(bin, sbase_binaries) {
     deps += [ ":${bin}_bin" ]
   }
@@ -27,6 +30,16 @@ config("sbase_config") {
 
 foreach(bin, sbase_binaries) {
   executable("${bin}_bin") {
+    visibility = [ ":*" ]
+
+    if (bin == "cat") {
+      # the 'cat' binary is also used by these tests
+      visibility += [
+        "//src/connectivity/network/tests/socket:*",
+        "//src/lib/zxdump:*",
+      ]
+    }
+
     output_name = bin
 
     sources = [ "$bin.c" ]
@@ -42,14 +55,8 @@ foreach(bin, sbase_binaries) {
   }
 
   fuchsia_package("${bin}_pkg") {
+    visibility = [ "//bundles/assembly:*" ]
     package_name = bin
     deps = [ ":${bin}_bin" ]
-  }
-}
-
-group("sbase-pkgs") {
-  deps = []
-  foreach(bin, sbase_binaries) {
-    deps += [ ":${bin}_pkg" ]
   }
 }
