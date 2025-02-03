@@ -34,11 +34,20 @@ main(int argc, char *argv[])
 	} ARGEND
 
 	if (argc) {
-		if (argc != 1 || argv[0][0] != '+')
-			usage();
-		else
+		if (argc == 1 && argv[0][0] == '+') {
 			fmt = &argv[0][1];
+		} else if (argc == 1) {
+			struct tm newtime;
+			if (strptime(argv[0], "%m%d%H%M%C%y", &newtime) == NULL)
+				usage();
+			t = mktime(&newtime);
+			if (!stime(&t))
+				eprintf("stime failed\n");
+		} else {
+			usage();
+		}
 	}
+
 	if (!(now = tztime(&t)))
 		eprintf("%stime failed\n", tz);
 
