@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92b8f651_dea3b9fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 31627
+      },
+      "writtenOn": "2025-02-19T22:48:02Z",
+      "side": 1,
+      "message": "I tested that these are all available in the shell by seeing which of the sbase binaries worked via the shell console, without any networking available to resolve the packages for these binaries.\n\n(anything remaining either failed to load from universe, or is in base/cache packages).",
+      "revId": "a80bb0dbeaa0859772459fde366ce27b6b3349d9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
