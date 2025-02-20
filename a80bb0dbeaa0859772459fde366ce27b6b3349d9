@@ -69,6 +69,24 @@
       "parentUuid": "78d8b1d7_dc018b19",
       "revId": "a80bb0dbeaa0859772459fde366ce27b6b3349d9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30072ca4_4fb4a9a7",
+        "filename": "binaries.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 31627
+      },
+      "writtenOn": "2025-02-20T20:54:09Z",
+      "side": 1,
+      "message": "I\u0027ll doublecheck on this again before submitting.",
+      "parentUuid": "c1310e0a_8452e19a",
+      "revId": "a80bb0dbeaa0859772459fde366ce27b6b3349d9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
