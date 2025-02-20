@@ -33,6 +33,24 @@
       "message": "I don\u0027t see this one in https://cs.opensource.google/fuchsia/fuchsia/+/main:zircon/third_party/uapp/dash/src/builtins.h",
       "revId": "a80bb0dbeaa0859772459fde366ce27b6b3349d9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78d8b1d7_dc018b19",
+        "filename": "binaries.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 31627
+      },
+      "writtenOn": "2025-02-20T19:11:07Z",
+      "side": 1,
+      "message": "It\u0027s not this?\nhttps://cs.opensource.google/fuchsia/fuchsia/+/main:zircon/third_party/uapp/dash/src/builtins.h;l\u003d42\n\n`mv` worked (but `cp` didn\u0027t) when testing yesterday.",
+      "parentUuid": "a9dc6db6_bf600de1",
+      "revId": "a80bb0dbeaa0859772459fde366ce27b6b3349d9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
