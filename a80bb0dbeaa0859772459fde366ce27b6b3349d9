@@ -51,6 +51,24 @@
       "parentUuid": "a9dc6db6_bf600de1",
       "revId": "a80bb0dbeaa0859772459fde366ce27b6b3349d9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1310e0a_8452e19a",
+        "filename": "binaries.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2025-02-20T20:49:04Z",
+      "side": 1,
+      "message": "Ah, I see. Wonder why we did it that way instead of just registering regular builtins.",
+      "parentUuid": "78d8b1d7_dc018b19",
+      "revId": "a80bb0dbeaa0859772459fde366ce27b6b3349d9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
