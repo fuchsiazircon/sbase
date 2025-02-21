@@ -87,6 +87,24 @@
       "parentUuid": "c1310e0a_8452e19a",
       "revId": "a80bb0dbeaa0859772459fde366ce27b6b3349d9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e7835cc_5c3bf327",
+        "filename": "binaries.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 31627
+      },
+      "writtenOn": "2025-02-21T00:21:46Z",
+      "side": 1,
+      "message": "Via the serial console, I can get helptext from `mv`, but not `cp`:\n\n```\nmv\n#!resolve fuchsia-pkg://fuchsia.com/mv#bin/mv\n$ mv \nusage: mv [-f] \u003csrc\u003e... \u003cdst\u003e\n$ cp\n/boot/bin/sh: 22: Cannot create child process: -1 (ZX_ERR_INTERNAL): failed to resolve fuchsia-pkg://fuchsia.com/cp#bin/cp: -1 (ZX_ERR_INTERNAL)\n```\n\n(eng product, without networking connected, so it can\u0027t resolve any packages)",
+      "parentUuid": "30072ca4_4fb4a9a7",
+      "revId": "a80bb0dbeaa0859772459fde366ce27b6b3349d9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
